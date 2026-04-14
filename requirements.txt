@@ -1,0 +1,18 @@
+# 核心依赖
+ultralytics>=8.0.0  # YOLOv8 / YOLOPose
+opencv-python>=4.8.0
+numpy>=1.24.0
+torch>=2.0.0
+torchvision>=0.15.0
+scikit-learn>=1.3.0  # SVM分类器
+
+# 数据处理
+pillow>=10.0.0
+labelme>=5.0.0  # 用于关键点标注
+
+# 可视化
+matplotlib>=3.7.0
+
+# 配置文件
+pyyaml>=6.0
+

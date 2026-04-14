@@ -1,0 +1,78 @@
+# 模型配置
+model:
+  model_path: "yolov8m-pose.pt"  # YOLOPose模型路径
+  conf_threshold: 0.25            # 置信度阈值
+  iou_threshold: 0.45             # IoU阈值
+  device: "cuda"                  # 设备: cuda 或 cpu
+
+# 关键点配置
+keypoints:
+  num_keypoints: 17        
+  # 左踝: 15, 右踝: 16, 左膝: 13, 右膝: 14
+  leg_keypoints: [13, 14, 15, 16] # 腿部关键点索引
+  visibility_threshold: 0.5       # 关键点可见性阈值
+
+# 运动状态判定阈值
+motion_states:
+  # 起跳判定
+  takeoff:
+    theta_y0: 10.0                # y值减小阈值
+    theta_v0: 10.0                # 向上速度阈值
+  
+  # 跳起悬停判定
+  hover:
+    theta_y1: 5.0                 # y值差值阈值
+    theta_v1: 3.0                 # 速度接近0的阈值
+  
+  # 下落判定
+  falling:
+    theta_y2: 10.0                # y值增大阈值
+    theta_v2: 10.0                # 向下速度阈值
+  
+  # 落地判定
+  landing:
+    speed_threshold: 5.0          # 速度阈值
+    height_threshold: 20.0        # 两踝高度差阈值（用于区分单脚/双脚）
+
+# 特征向量配置
+feature_vector:
+  weights:
+    takeoff: 0.15
+    hover: 0.15
+    falling: 0.15
+    two_feet_landing: 0.25
+    one_foot_landing: 0.20
+    other: 0.10
+
+
+# 计数方法配置
+counting:
+  method: "classifier"            # counting方法: similarity 或 classifier (classifier使用简单启发式)
+  similarity_threshold: 0.8      # 相似度阈值
+  min_jump_duration: 15           # 最小跳跃持续帧数
+  
+  # 历史数据
+  history_size: 10                # 保留的历史成功计数数量
+
+# 区域划分配置
+multi_person:
+  enable: true                    # 是否启用多人检测
+  min_distance: 100               # 两人之间的最小距离
+  max_persons: 10                 # 最大人数
+
+# 可视化配置
+visualization:
+  enable: true                    # 是否显示可视化
+  show_keypoints: true            # 是否显示关键点
+  show_skeleton: true             # 是否显示骨架
+  show_bbox: true                 # 是否显示边界框
+  show_count: true                # 是否显示计数
+  fps: 30                         # 显示帧率
+
+# 输出配置
+output:
+  save_video: false               # 是否保存输出视频
+  output_path: "output.mp4"       # 输出视频路径
+  save_log: true                  # 是否保存日志
+  log_path: "log.txt"             # 日志文件路径
+
